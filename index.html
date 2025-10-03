@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer - Discover Your Next Adventure</title>
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+    <!-- Defer non-critical CSS -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://via.placeholder.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>Travel Explorer</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#news" class="nav-link">Travel News</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-auth">
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="profile-img">
+                    <span class="username"></span>
+                    <div class="dropdown">
+                        <a href="#" onclick="showProfile()">Profile</a>
+                        <a href="#" onclick="showBookings()">My Bookings</a>
+                        <a href="#" onclick="showReviews()">My Reviews</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+            </div>
+            
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzY2N2VlYSIvPjwvc3ZnPg==');">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Explore the World Like Never Before</h1>
+            <p>Discover amazing destinations, plan perfect trips, and create unforgettable memories with our comprehensive travel platform.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('destinations')">Start Exploring</button>
+                <button class="btn btn-secondary" onclick="openTripPlanner()">Plan Your Trip</button>
+            </div>
+        </div>
+        
+        <!-- Quick Search -->
+        <div class="quick-search">
+            <div class="search-container">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="destinations">Destinations</button>
+                    <button class="tab-btn" data-tab="experiences">Experiences</button>
+                    <button class="tab-btn" data-tab="hotels">Hotels</button>
+                </div>
+                <div class="search-form">
+                    <div class="search-field">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="searchDestination" placeholder="Where do you want to go?">
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="travelDate">
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-users"></i>
+                        <select id="travelGroup">
+                            <option value="">Travel Style</option>
+                            <option value="solo">Solo Trip</option>
+                            <option value="family">Family Trip</option>
+                            <option value="couples">Couples Trip</option>
+                            <option value="school">School/College Trip</option>
+                            <option value="girls">Girls Trip</option>
+                            <option value="boys">Boys Trip</option>
+                            <option value="friends">Friends Trip</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-search" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features-overview">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card" onclick="openDestinationExplorer()">
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>Destination Explorer</h3>
+                    <p>Discover destinations by region, theme, or popularity</p>
+                </div>
+                <div class="feature-card" onclick="openBudgetCalculator()">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Budget Calculator</h3>
+                    <p>Plan and estimate your travel expenses</p>
+                </div>
+                <div class="feature-card" onclick="openWeatherChecker()">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Weather Checker</h3>
+                    <p>Real-time weather and travel conditions</p>
+                </div>
+                <div class="feature-card" onclick="openTransportFinder()">
+                    <i class="fas fa-route"></i>
+                    <h3>Transport Finder</h3>
+                    <p>Find the best transportation options</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Explorer -->
+    <section class="destination-explorer" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Destinations</h2>
+                <p>Find your perfect travel destination</p>
+            </div>
+            
+            <div class="explorer-filters">
+                <div class="filter-group">
+                    <label>Filter by Region:</label>
+                    <select id="regionFilter">
+                        <option value="">All Regions</option>
+                        <option value="asia">Asia</option>
+                        <option value="europe">Europe</option>
+                        <option value="africa">Africa</option>
+                        <option value="americas">Americas</option>
+                        <option value="oceania">Oceania</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Theme:</label>
+                    <select id="themeFilter">
+                        <option value="">All Themes</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="culture">Culture</option>
+                        <option value="nature">Nature</option>
+                        <option value="beach">Beach</option>
+                        <option value="city">City</option>
+                        <option value="mountains">Mountains</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select id="popularityFilter">
+                        <option value="popular">Most Popular</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="budget">Budget Friendly</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- Destinations will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Type Selector -->
+    <section class="trip-selector">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Travel Style</h2>
+                <p>Different trips, different experiences</p>
+            </div>
+            
+            <div class="trip-types-grid">
+                <div class="trip-type-card" data-type="solo">
+                    <i class="fas fa-user"></i>
+                    <h3>Solo Trip</h3>
+                    <p>Discover yourself while discovering the world</p>
+                    <ul>
+                        <li>Personal growth experiences</li>
+                        <li>Flexible itineraries</li>
+                        <li>Solo-friendly accommodations</li>
+                    </ul>
+                </div>
+                <div class="trip-type-card" data-type="family">
+                    <i class="fas fa-home"></i>
+                    <h3>Family Trip</h3>
+                    <p>Create lasting memories with your loved ones</p>
+                    <ul>
+                        <li>Kid-friendly activities</li>
+                        <li>Family accommodations</li>
+                        <li>Educational experiences</li>
+                    </ul>
+                </div>
+                <div class="trip-type-card" data-type="couples">
+                    <i class="fas fa-heart"></i>
+                    <h3>Couples Trip</h3>
+                    <p>Romantic getaways for two</p>
+                    <ul>
+                        <li>Romantic destinations</li>
+                        <li>Couple activities</li>
+                        <li>Intimate accommodations</li>
+                    </ul>
+                </div>
+                <div class="trip-type-card" data-type="school">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>School/College Trip</h3>
+                    <p>Educational and fun group experiences</p>
+                    <ul>
+                        <li>Group bookings</li>
+                        <li>Educational tours</li>
+                        <li>Budget-friendly options</li>
+                    </ul>
+                </div>
+                <div class="trip-type-card" data-type="girls">
+                    <i class="fas fa-female"></i>
+                    <h3>Girls Trip</h3>
+                    <p>Unforgettable adventures with your girlfriends</p>
+                    <ul>
+                        <li>Spa and wellness</li>
+                        <li>Shopping destinations</li>
+                        <li>Safe travel options</li>
+                    </ul>
+                </div>
+                <div class="trip-type-card" data-type="boys">
+                    <i class="fas fa-male"></i>
+                    <h3>Boys Trip</h3>
+                    <p>Adventure and excitement with the crew</p>
+                    <ul>
+                        <li>Adventure sports</li>
+                        <li>Nightlife destinations</li>
+                        <li>Group activities</li>
+                    </ul>
+                </div>
+                <div class="trip-type-card" data-type="friends">
+                    <i class="fas fa-users"></i>
+                    <h3>Friends Trip</h3>
+                    <p>Share amazing experiences with your best friends</p>
+                    <ul>
+                        <li>Group accommodations</li>
+                        <li>Shared experiences</li>
+                        <li>Flexible planning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Everything you need for the perfect trip</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" onclick="openBudgetCalculator()">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Budget Calculator</h3>
+                    <p>Estimate and plan your travel expenses based on trip type, duration, and destination</p>
+                </div>
+                
+                <div class="service-card" onclick="openTransportFinder()">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Transport Facilities</h3>
+                    <p>View available transport options with connectivity maps and local transit info</p>
+                </div>
+                
+                <div class="service-card" onclick="openWeatherChecker()">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>Weather Conditions</h3>
+                    <p>Real-time updates on temperature, humidity, weather trends, and travel feasibility</p>
+                </div>
+                
+                <div class="service-card" onclick="openBookingPortal()">
+                    <div class="service-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Booking Options</h3>
+                    <p>Book hotels, flights, travel agencies, and local guides all in one place</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel News -->
+    <section class="travel-news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest Travel News</h2>
+                <p>Stay informed with the latest travel updates</p>
+            </div>
+            
+            <div class="news-categories">
+                <button class="news-filter active" data-category="all">All News</button>
+                <button class="news-filter" data-category="advisories">Travel Advisories</button>
+                <button class="news-filter" data-category="updates">Destination Updates</button>
+                <button class="news-filter" data-category="trending">Trending Stories</button>
+            </div>
+            
+            <div class="news-grid" id="newsGrid">
+                <!-- News items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experience & Review Sharing</h2>
+                <p>Share your stories and discover others' experiences</p>
+            </div>
+            
+            <div class="reviews-actions">
+                <button class="btn btn-primary" onclick="openReviewForm()">
+                    <i class="fas fa-plus"></i>
+                    Share Your Experience
+                </button>
+                <div class="reviews-filters">
+                    <select id="reviewSort">
+                        <option value="recent">Most Recent</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="helpful">Most Helpful</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals Container -->
+    <div id="modalsContainer"></div>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-button" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span class="chat-badge" id="chatBadge" style="display: none;">1</span>
+        </div>
+        <div class="chat-window" id="chatWindow" style="display: none;">
+            <div class="chat-header">
+                <h4>Live Support</h4>
+                <button onclick="toggleChat()" class="chat-close">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot">
+                    <div class="message-content">
+                        <p>Hello! How can I help you today?</p>
+                        <div class="quick-options">
+                            <button onclick="selectChatOption('booking')">Booking Help</button>
+                            <button onclick="selectChatOption('travel')">Travel Queries</button>
+                            <button onclick="selectChatOption('support')">App Support</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button onclick="sendChatMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-plane"></i>
+                        <span>Travel Explorer</span>
+                    </div>
+                    <p>Your ultimate travel companion for discovering amazing destinations and creating unforgettable memories.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#news">Travel News</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#" onclick="openBudgetCalculator()">Budget Calculator</a></li>
+                        <li><a href="#" onclick="openWeatherChecker()">Weather Checker</a></li>
+                        <li><a href="#" onclick="openTransportFinder()">Transport Guide</a></li>
+                        <li><a href="#" onclick="openBookingPortal()">Booking Portal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Website Owner</h4>
+                    <div class="owner-info">
+                        <p><i class="fas fa-user"></i> Bhumika Rajkumar Kadbe</p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:bhumikakadbe@gmail.com">bhumikakadbe@gmail.com</a></p>
+                        <p><i class="fas fa-briefcase"></i> Travel Explorer Owner & Developer</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> support@travelexplorer.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, Adventure City</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Travel Explorer. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Defer non-critical JavaScript -->
+    <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/destinations.js"></script>
+    <script defer src="assets/js/services.js"></script>
+    <script defer src="assets/js/chat.js"></script>
+    <!-- Load Leaflet only when needed -->
+    <script>
+        // Lazy load Leaflet only if maps are needed
+        function loadLeaflet() {
+            if (!window.L) {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                document.head.appendChild(link);
+                
+                const script = document.createElement('script');
+                script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+                document.head.appendChild(script);
+            }
+        }
+    </script>
+    
+    <!-- Performance Monitoring (loads asynchronously) -->
+    <script src="assets/js/performance.js" async></script>
+</body>
+</html>
